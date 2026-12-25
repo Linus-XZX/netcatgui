@@ -1,13 +1,14 @@
 # macOS
 *.user
 .DS_Store
+
 # object files
 *.o
+
 # auto-generated Qt files
 Makefile
-ui_*.h
-moc_*.cpp
-moc_*.h
-qrc_resources.cpp
 .qmake.stash
-build-netcatgui-*
+qrc_resources.cpp
+
+# The build dir
+build/
