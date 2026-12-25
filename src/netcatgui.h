@@ -34,6 +34,7 @@ private slots:
     void ncConnectListen();
     void ncDisconnect();
     void ncSend();
+    void ncSendChar();
     void ncEndMessagesNewLineTriggered(bool checked);
     void ncEncodingTriggered(QAction* action);
     void ncCurrentTabChanged(int i);

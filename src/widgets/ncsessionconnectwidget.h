@@ -19,6 +19,7 @@ private slots:
     void connectFailure(QAbstractSocket::SocketError socketError);
     void connectionDataAvailable();
     void sendMessageToHost();
+    void sendCharToHost();
 
 private:
     QTcpSocket hostConnection;

@@ -156,7 +156,7 @@ void NcSessionListenWidget::sendMessageToClient()
         return;
     }
 
-    QString message = ui->userInputPlainTextEdit->toPlainText();
+    QString message = ui->userInputTextEdit->toPlainText();
     if(!message.isEmpty()){
         if(getEndMessagesWithNewLine())
             message.append("\n");
@@ -174,10 +174,10 @@ void NcSessionListenWidget::sendMessageToClient()
         }
         hostConnection->write(messageData);
     }
-    ui->userInputPlainTextEdit->clear();
+    ui->userInputTextEdit->clear();
 }
 
 void NcSessionListenWidget::connectionDataAvailable()
 {
-    ui->sessionPlainTextEdit->appendPlainText(QString(hostConnection->readAll()));
+    ui->sessionTextEdit->receiveText(QString(hostConnection->readAll()));
 }

@@ -136,7 +136,7 @@
     </widget>
    </item>
    <item>
-    <widget class="CustomPlainTextEdit" name="sessionPlainTextEdit">
+    <widget class="CustomTextEdit" name="sessionTextEdit">
      <property name="readOnly">
       <bool>true</bool>
      </property>
@@ -153,29 +153,80 @@
         <property name="margin" stdset="0">
          <number>9</number>
         </property>
-        <property name="toolTip">
-         <string>Use Shift+Enter for new line</string>
-        </property>
-        <property name="statusTip">
-         <string/>
-        </property>
-        <property name="tabChangesFocus">
-         <bool>true</bool>
-        </property>
-       </widget>
+        <item>
+         <widget class="CustomTextEdit" name="userInputTextEdit">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Use Shift+Enter for new line</string>
+          </property>
+          <property name="statusTip">
+           <string/>
+          </property>
+          <property name="tabChangesFocus">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="sendButton">
+          <property name="toolTip">
+           <string>Send Message</string>
+          </property>
+          <property name="text">
+           <string>Send</string>
+          </property>
+          <property name="shortcut">
+           <string>Return</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item>
        <layout class="QHBoxLayout" name="horizontalLayout_3">
         <property name="margin" stdset="0">
          <number>9</number>
         </property>
-        <property name="text">
-         <string>Send</string>
-        </property>
-        <property name="shortcut">
-         <string>Return</string>
-        </property>
-       </widget>
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayout_4">
+          <item>
+           <widget class="QSpinBox" name="userInputASCIIEdit">
+            <property name="toolTip">
+             <string>Input custom ASCII code for non-displayable characters</string>
+            </property>
+            <property name="maximum">
+             <number>127</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="CharDisplay" name="userInputASCIIDisplay">
+            <property name="toolTip">
+             <string>The char of the given value</string>
+            </property>
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPushButton" name="sendButtonASCII">
+          <property name="toolTip">
+           <string>Send ASCII character</string>
+          </property>
+          <property name="text">
+           <string>Send Character</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>
@@ -184,9 +235,14 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>CustomPlainTextEdit</class>
-   <extends>QPlainTextEdit</extends>
-   <header>src/widgets/customplaintextedit.h</header>
+   <class>CustomTextEdit</class>
+   <extends>QTextEdit</extends>
+   <header>src/widgets/customtextedit.h</header>
+  </customwidget>
+  <customwidget>
+   <class>CharDisplay</class>
+   <extends>QLabel</extends>
+   <header>src/widgets/chardisplay.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

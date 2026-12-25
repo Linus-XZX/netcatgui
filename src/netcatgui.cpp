@@ -56,6 +56,7 @@ NetcatGUI::NetcatGUI(QWidget *parent)
     QObject::connect(ui->actionDisconnect, SIGNAL(triggered()), this, SLOT(ncDisconnect()));
 
     QObject::connect(ui->actionSend, SIGNAL(triggered()), this, SLOT(ncSend()));
+    QObject::connect(ui->actionSendASCII, SIGNAL(triggered()), this, SLOT(ncSendChar()));
 
     QObject::connect(ui->actionEnd_Messages_with_new_line, SIGNAL(triggered(bool)), this, SLOT(ncEndMessagesNewLineTriggered(bool)));
 
@@ -167,6 +168,15 @@ void NetcatGUI::ncSend()
     }
     static_cast<NcSessionWidget*>(ui->tabWidget->currentWidget())->SendMessage();
 
+}
+
+void NetcatGUI::ncSendChar()
+{
+    if(ui->tabWidget->currentIndex() == -1){
+        QMessageBox::warning(this, "No session active", "You need to have a session active and connected in order to send messages.");
+        return;
+    }
+    static_cast<NcSessionWidget*>(ui->tabWidget->currentWidget())->SendChar();
 }
 
 void NetcatGUI::ncEndMessagesNewLineTriggered(bool checked)

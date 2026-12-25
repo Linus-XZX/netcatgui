@@ -296,6 +296,11 @@
     <string>Ctrl+M</string>
    </property>
   </action>
+  <action name="actionSendASCII">
+   <property name="text">
+    <string>Send character by ASCII</string>
+   </property>
+  </action>
   <action name="actionEnd_Messages_with_new_line">
    <property name="checkable">
     <bool>true</bool>

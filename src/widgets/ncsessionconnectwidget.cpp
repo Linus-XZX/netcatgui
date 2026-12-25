@@ -19,6 +19,7 @@ NcSessionConnectWidget::NcSessionConnectWidget(QWidget *parent, bool EndMessages
 
     QObject::connect(ui->startButton, SIGNAL(clicked()), this, SLOT(startConnect()));
     QObject::connect(ui->sendButton, SIGNAL(clicked()), this, SLOT(sendMessageToHost()));
+    QObject::connect(ui->sendButtonASCII, SIGNAL(clicked()), this, SLOT(sendCharToHost()));
     /*host connection setup*/
     QObject::connect(&hostConnection, SIGNAL(connected()), this, SLOT(connectSuccess()));
     QObject::connect(&hostConnection, SIGNAL(errorOccurred(QAbstractSocket::SocketError)), this, SLOT(connectFailure(QAbstractSocket::SocketError)));
@@ -120,12 +121,12 @@ void NcSessionConnectWidget::connectFailure(QAbstractSocket::SocketError socketE
 
 void NcSessionConnectWidget::connectionDataAvailable()
 {
-    ui->sessionPlainTextEdit->appendPlainText(QString(hostConnection.readAll()));
+    ui->sessionTextEdit->receiveText("> " + QString(hostConnection.readAll()));
 }
 
 void NcSessionConnectWidget::sendMessageToHost()
 {
-    QString message = ui->userInputPlainTextEdit->toPlainText();
+    QString message = ui->userInputTextEdit->toPlainText();
 
     if(!hostConnection.isOpen()){
         QMessageBox::warning(this, "Cannot send message", "Connect first before trying to send messages.");
@@ -148,7 +149,14 @@ void NcSessionConnectWidget::sendMessageToHost()
             break;
         }
         hostConnection.write(messageData);
+        ui->sessionTextEdit->append("< " + message);
     }
-    ui->userInputPlainTextEdit->clear();
+    ui->userInputTextEdit->clear();
 }
 
+void NcSessionConnectWidget::sendCharToHost() {
+    QByteArray sendChar(1, ui->userInputASCIIEdit->value());
+    hostConnection.write(sendChar);
+    ui->sessionTextEdit->receiveText(QString::fromUtf8(sendChar));
+    ui->userInputASCIIEdit->clear();
+}

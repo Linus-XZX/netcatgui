@@ -6,7 +6,10 @@ NcSessionWidget::NcSessionWidget(QWidget *parent, bool EndMessagesWithNewLine, E
     ui->setupUi(this);
     ui->sendButton->setEnabled(false);
 
-    QObject::connect(ui->userInputPlainTextEdit, SIGNAL(EnterPressed()), this, SLOT(SendMessage()));
+    ui->userInputASCIIEdit->setValue(0);
+
+    QObject::connect(ui->userInputTextEdit, SIGNAL(EnterPressed()), this, SLOT(SendMessage()));
+    QObject::connect(ui->userInputASCIIEdit, SIGNAL(valueChanged(int)), ui->userInputASCIIDisplay, SLOT(setChar(int)));
 }
 
 NcSessionWidget::~NcSessionWidget()
@@ -40,10 +43,11 @@ QString NcSessionWidget::getTextEncodingName()
     {
     case Latin1:
         return tr("Latin-1");
-    case Utf8:
-        return tr("UTF-8");
     case System:
         return tr("System");
+    // case Utf8:
+    default:
+        return tr("UTF-8");
     }
 }
 
@@ -69,28 +73,28 @@ void NcSessionWidget::setSessionName(QString name)
 
 QString NcSessionWidget::getSessionLog()
 {
-    return ui->sessionPlainTextEdit->toPlainText();
+    return ui->sessionTextEdit->toPlainText();
 }
 
 void NcSessionWidget::selectAll()
 {
-    if(ui->userInputPlainTextEdit->hasFocus())
-       ui->userInputPlainTextEdit->selectAll();
+    if(ui->userInputTextEdit->hasFocus())
+       ui->userInputTextEdit->selectAll();
     else
-       ui->sessionPlainTextEdit->selectAll();
+       ui->sessionTextEdit->selectAll();
 }
 
 void NcSessionWidget::paste()
 {
-    ui->userInputPlainTextEdit->paste();
+    ui->userInputTextEdit->paste();
 }
 
 void NcSessionWidget::copy()
 {
-    if(ui->userInputPlainTextEdit->hasFocus())
-        ui->userInputPlainTextEdit->copy();
+    if(ui->userInputTextEdit->hasFocus())
+        ui->userInputTextEdit->copy();
     else
-        ui->sessionPlainTextEdit->copy();
+        ui->sessionTextEdit->copy();
 }
 
 void NcSessionWidget::Connect()
@@ -108,3 +112,7 @@ void NcSessionWidget::SendMessage()
     this->ui->sendButton->animateClick();
 }
 
+void NcSessionWidget::SendChar()
+{
+    this->ui->sendButtonASCII->animateClick();
+}
