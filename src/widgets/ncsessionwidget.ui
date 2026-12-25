@@ -14,7 +14,7 @@
    <string>Form</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
-   <property name="margin">
+   <property name="margin" stdset="0">
     <number>0</number>
    </property>
    <item>
@@ -48,7 +48,7 @@
             <bool>true</bool>
            </property>
            <property name="insertPolicy">
-            <enum>QComboBox::InsertAtTop</enum>
+            <enum>QComboBox::InsertPolicy::InsertAtTop</enum>
            </property>
            <property name="minimumContentsLength">
             <number>0</number>
@@ -80,7 +80,7 @@
             <bool>true</bool>
            </property>
            <property name="insertPolicy">
-            <enum>QComboBox::InsertAtTop</enum>
+            <enum>QComboBox::InsertPolicy::InsertAtTop</enum>
            </property>
            <item>
             <property name="text">
@@ -119,7 +119,7 @@
          <item>
           <spacer name="horizontalSpacer_2">
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
            <property name="sizeHint" stdset="0">
             <size>
@@ -147,17 +147,11 @@
    </item>
    <item>
     <widget class="QWidget" name="footerLayoutWidget" native="true">
-     <layout class="QHBoxLayout" name="horizontalLayout_2">
-      <property name="margin">
-       <number>9</number>
-      </property>
+     <layout class="QVBoxLayout" name="verticalLayout_3">
       <item>
-       <widget class="CustomPlainTextEdit" name="userInputPlainTextEdit">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
+       <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <property name="margin" stdset="0">
+         <number>9</number>
         </property>
         <property name="toolTip">
          <string>Use Shift+Enter for new line</string>
@@ -171,9 +165,9 @@
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="sendButton">
-        <property name="toolTip">
-         <string>Send Message</string>
+       <layout class="QHBoxLayout" name="horizontalLayout_3">
+        <property name="margin" stdset="0">
+         <number>9</number>
         </property>
         <property name="text">
          <string>Send</string>
